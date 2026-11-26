@@ -2,6 +2,8 @@
 
 A small scheduled job that watches a macOS Calendar for anything starting within the next N days and surfaces only what's *new* - once an event has been flagged, it's remembered in a state file and never repeated, so a job that runs every morning doesn't re-announce the same deadline for two weeks straight.
 
+**Status:** adapted from a job that runs daily in my own setup, on macOS Calendar.app only. The repo has no automated tests (the `--as-of` and `--state` flags exist to test against a disposable calendar), and it has not been tried on any other OS or calendar system.
+
 ## How it works
 
 - `calendar_lib.py` is a thin AppleScript bridge to Calendar.app - add events, list events in a date range, create/delete calendars. All-day events only, handled correctly against Calendar.app's exclusive end-date convention for multi-day events.
